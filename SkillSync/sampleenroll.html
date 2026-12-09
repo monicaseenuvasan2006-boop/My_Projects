@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Enrollment</title>
+    <link rel="stylesheet" href="enrolstyles.css">
+    <script type="module">
+        // Import Firebase SDKs
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+        import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-database.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
+
+        // Firebase configuration (using your credentials)
+        const firebaseConfig = {
+            apiKey: "AIzaSyAaT73i74BdlNS4lh74CNCB6voqN9-hVSo",
+            authDomain: "skillsync-31a86.firebaseapp.com",
+            databaseURL: "https://skillsync-31a86-default-rtdb.firebaseio.com",
+            projectId: "skillsync-31a86",
+            storageBucket: "skillsync-31a86.appspot.com",
+            messagingSenderId: "301323120099",
+            appId: "1:301323120099:web:68a3b98e5ee811965a84d6",
+            measurementId: "G-MLCJNS98ZH"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getDatabase(app);
+
+        // Handle form submission
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("enrollmentForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                // Get form values
+                const name = document.getElementById("name").value;
+                const email = document.getElementById("email").value;
+                const phone = document.getElementById("phone").value;
+                const dob = document.getElementById("dob").value;
+                const gender = document.getElementById("gender").value;
+                const address = document.getElementById("address").value;
+                const education = document.getElementById("education").value;
+                const institute = document.getElementById("institute").value;
+                const experience = document.getElementById("experience").value || "None";
+                const skills = document.getElementById("skills").value;
+                const course = document.getElementById("course").value;
+                const comments = document.getElementById("comments").value || "None";
+
+                // Push data to Firebase Realtime Database
+                const enrollmentRef = ref(db, "enrollments");
+                const newEnrollment = push(enrollmentRef);
+
+                set(newEnrollment, {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    dob: dob,
+                    gender: gender,
+                    address: address,
+                    education: education,
+                    institute: institute,
+                    experience: experience,
+                    skills: skills,
+                    course: course,
+                    comments: comments,
+                    enrolledAt: new Date().toISOString()
+                })
+                .then(() => {
+                    alert("Enrollment successful!");
+                    document.getElementById("enrollmentForm").reset();
+                })
+                .catch(error => {
+                    console.error("Error saving data: ", error);
+                    alert("Failed to enroll. Please try again.");
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <h1>SkillSync</h1>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="internships.html">Internship Hub</a>
+            <a href="jobs.html">Recruiters & Jobs</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+    </div>
+
+    <!-- Enrollment Page Container -->
+    <div class="enrollment-container">
+        <div class="enrollment-banner">
+            <img src="enroll.jpg" alt="Enrollment Image">
+            <div class="enrollment-info">
+                <h1>SkillSync</h1>
+                <h2>Enroll in Your Course</h2>
+                <p>Fill in the details below to complete your enrollment.</p>
+            </div>
+        </div>
+
+        <!-- Enrollment Form -->
+        <form class="enrollment-form" id="enrollmentForm">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="address">Address</label>
+            <textarea id="address" name="address" placeholder="Enter your address" rows="3" required></textarea>
+
+            <label for="education">Highest Qualification</label>
+            <input type="text" id="education" name="education" placeholder="Enter your highest qualification" required>
+
+            <label for="institute">Institution Name</label>
+            <input type="text" id="institute" name="institute" placeholder="Enter your institution name" required>
+
+            <label for="experience">Work Experience (if any)</label>
+            <input type="text" id="experience" name="experience" placeholder="Enter your work experience (optional)">
+
+            <label for="skills">Skills</label>
+            <input type="text" id="skills" name="skills" placeholder="Enter your key skills" required>
+
+            <label for="course">Select Course</label>
+            <select id="course" name="course" required>
+                <option value="">Choose a course</option>
+                <option value="datascience">Data Science</option>
+                <option value="cloud">Cloud Computing</option>
+                <option value="uiux">UI/UX Design</option>
+                <option value="cybersecurity">Cybersecurity</option>
+                <option value="aiml">AI & ML</option>
+                <option value="iot">Internet of Things (IoT)</option>
+                <option value="gaming">Game Development</option>
+                <option value="devops">DevOps</option>
+                <option value="marketing">Digital Marketing</option>
+                <option value="blockchain">Blockchain</option>
+                <option value="forensics">Forensics</option>
+                <option value="embedded">Embedded Systems</option>
+            </select>
+
+            <label for="comments">Additional Comments</label>
+            <textarea id="comments" name="comments" placeholder="Enter any additional comments or requirements" rows="3"></textarea>
+
+            <button type="submit">Enroll Now</button>
+        </form>
+    </div>
+
+</body>
+</html>

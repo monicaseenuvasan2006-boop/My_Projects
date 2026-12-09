@@ -1,0 +1,164 @@
+/* general styles */
+body {
+    font-family: arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    }
+    
+    /* navigation bar */
+    .navbar {
+    background-color: #0056b3;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    }
+    
+    .navbar nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    }
+    
+    .auth-buttons button {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin-left: 5px;
+    border-radius: 5px;
+    }
+    
+    /* main content */
+    .course-container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* course banner */
+    .course-banner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    }
+    
+    .course-banner img {
+    width: 300px;
+    border-radius: 10px;
+    }
+    
+    .course-info h2 {
+    margin: 0;
+    color: #333;
+    }
+    
+    .course-info p {
+    font-size: 14px;
+    color: #666;
+    }
+    
+    .course-info button {
+    background-color: red;
+    color: white;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+    }
+    
+    /* course modules & tests */
+    .course-modules, .course-tests, .final-exam {
+    margin-top: 20px;
+    }
+    
+    .course-modules h3, .course-tests h3, .final-exam h3 {
+    color: #0056b3;
+    margin-bottom: 10px;
+    }
+    
+    .course-modules ul, .course-tests ul, .final-exam ul {
+    list-style: none;
+    padding: 0;
+    }
+    
+    .course-modules li, .course-tests li, .final-exam li {
+    background: #eef;
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    }
+    
+    .circle-dash {
+        position: fixed;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        background: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+        transition: width 0.3s ease, height 0.3s ease;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    }
+    
+    /* Expand on Hover */
+    .circle-dash:hover {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    /* Menu Options */
+    .menu {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0;
+        transition: opacity 0.3s;
+        position: absolute;
+    }
+    
+    .circle-dash:hover .menu {
+        opacity: 1;
+    }
+    
+    .menu a {
+        text-decoration: none;
+        color: black;
+        font-size: 14px;
+        background: white;
+        padding: 8px;
+        margin: 5px 0;
+        border-radius: 5px;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    /* Add hover effect */
+    .menu a:hover {
+        background: #ddd;
+    }
+    

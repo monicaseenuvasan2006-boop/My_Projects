@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Listings</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Make your dream career a reality</h1>
+        <p class="sub-heading">Trending on SKILLSYNC 🔥</p>
+        
+        <!-- Search and Filter Section -->
+        <div class="search-filter-container">
+            <input type="text" id="search-bar" class="styled-search-bar large-search" placeholder="Search internships..." onkeyup="searchInternships()">
+            <select id="cost-filter" class="styled-filter" onchange="filterInternships()">
+                <option value="all">All Costs</option>
+                <option value="free">Free</option>
+                <option value="paid">Paid</option>
+            </select>
+            <select id="type-filter" class="styled-filter" onchange="filterInternships()">
+                <option value="all">All Types</option>
+                <option value="remote">Remote</option>
+                <option value="on-site">On-Site</option>
+            </select>
+            <select id="duration-filter" class="styled-filter" onchange="filterInternships()">
+                <option value="all">All Durations</option>
+                <option value="short-term">Short-Term (1-3 months)</option>
+                <option value="long-term">Long-Term (3+ months)</option>
+            </select>
+           
+        </div>
+    </header>
+
+    <!-- Internship Listings -->
+    <div class="internship-container" id="internship-list">
+        <div class="internship-card blue">
+            <h3>Full Stack Development Intern</h3>
+            <p>Boost your skills and secure a job with top companies.</p>
+            <a href="fsd.html" class="know-more">know-more</a> 
+        </div>
+        
+        <div class="internship-card pink">
+            <h3><span class="highlight">Short-Term WFH Internships</span></h3>
+            <p>Short duration yet bigger rewards! Work for 2-4 weeks in your favorite profiles.</p>
+            <a href="wfh.html" class="know-more">Participate now</a> 
+            
+                
+            </div>
+            
+               
+    <div class="internship-card blue">
+        <h3>Web Development Intern</h3>
+        <p>Build real-world websites and applications.</p>
+        
+        <a href="wd.html" class="know-more">know-more</a> 
+    </div>
+
+    <div class="internship-card dark-blue">
+        <h3>Data Science Intern</h3>
+        <p>Work on machine learning and analytics projects.</p>
+        <a href="ds.html" class="know-more">know-more</a>
+    </div>
+
+    <div class="internship-card pink">
+        <h3>Cybersecurity Intern</h3>
+        <p>Learn penetration testing and security analysis.</p>
+        <a href="cs.html" class="know-more">know-more</a>
+    </div>
+
+    <div class="internship-card green">
+        <h3>AI Research Intern</h3>
+        <p>Contribute to cutting-edge AI projects.</p>
+        <a href="air.html" class="know-more">know-more</a>
+        
+    </div>
+
+    <div class="internship-card purple">
+        <h3>UI/UX Design Intern</h3>
+        <p>Create engaging and user-friendly interfaces.</p>
+        <a href="uuix.html" class="know-more">know-more</a>
+    </div>
+
+    <div class="internship-card orange">
+        <h3>Marketing Intern</h3>
+        <p>Learn digital marketing strategies and social media management.</p>
+        <a href="mar.html" class="know-more">know-more</a>
+    </div>
+
+    <div class="internship-card red">
+        <h3>Finance Analyst Intern</h3>
+        <p>Analyze financial trends and market data.</p>
+        <a href="fa.html" class="know-more">know-more</a>
+    </div>
+
+    <div class="internship-card cyan">
+        <h3>Blockchain Developer Intern</h3>
+        <p>Work with smart contracts and decentralized apps.</p>
+        <a href="bd.html" class="know-more">know-more</a>
+
+    </div>
+
+    <div class="internship-card teal">
+        <h3>Content Writing Intern</h3>
+        <p>Write engaging blogs and marketing content.</p>
+        <a href="cw.html" class="know-more">know-more</a>
+
+    </div>
+
+    <div class="internship-card yellow">
+        <h3>Human Resources Intern</h3>
+        <p>Handle recruitment and employee engagement.</p>
+        <a href="hre.html" class="know-more">know-more</a>
+
+    </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <div class="circle-dash">
+        <div class="menu">
+            <a href="home.html">🏠 Home</a>
+            <a href="login.html">🔑 Login</a>
+            <a href="intershiplist.html">📝 internship</a>
+            <a href="course.html">courses</a>
+        </div>
+        <div class="menu-button"></div>
+    </div>
+</body>
+</html>

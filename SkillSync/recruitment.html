@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment Dashboard</title>
+    <link rel="stylesheet" href="styles1.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .dashboard-container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        header {
+            text-align: center;
+            padding-bottom: 20px;
+        }
+        .summary-cards {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .card {
+            flex: 1;
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            border-radius: 8px;
+        }
+        .charts {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #4CAF50;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+    <div id="blur-overlay">Enter Access Code to Continue...</div>
+
+    <div class="dashboard-container">
+        <header>
+            <h1>RECRUITMENT ANALYSIS</h1>
+            <p>Metrics Until 30-Jun-19</p>
+        </header>
+        
+        <div class="summary-cards">
+            <div class="card">23 <br> Direct Hires TD</div>
+            <div class="card">+ 15 <br> Subs Hires TD</div>
+            <div class="card">= 37 <br> Total Hires TD</div>
+            <div class="card">38,200 <br> Direct Hire Cost TD</div>
+            <div class="card">3,062 <br> Subscription Cost TD</div>
+            <div class="card">41,262 <br> Total Cost TD</div>
+        </div>
+        
+        <div class="charts">
+            <canvas id="hiringCostChart"></canvas>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Reg ID</th>
+                    <th>Candidate Source</th>
+                    <th>Candidate Name</th>
+                    <th>Joining Date</th>
+                    <th>CTC Offered</th>
+                    <th>Direct Cost</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Apr19RiskAnalyt</td>
+                    <td>Emp Referral</td>
+                    <td>Jaesil Kashyap</td>
+                    <td>18-06-19</td>
+                    <td>82,100</td>
+                    <td>400</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <script>
+        var ctx = document.getElementById('hiringCostChart').getContext('2d');
+        var myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Risk Advisory', 'Enabling Ar...', 'HR Sigma', 'Emp Referral'],
+                datasets: [{
+                    label: 'Hiring Cost',
+                    data: [30320, 7880, 10850, 8000],
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            }
+        });
+    </script>
+<script>
+    window.onload = function() {
+        var accessCode = "1234"; // Change this to your desired code
+        var overlay = document.getElementById("blur-overlay");
+
+        var userInput = prompt("Enter Access Code:");
+
+        if (userInput === accessCode) {
+            overlay.classList.add("hidden"); // Remove blur effect
+        } else {
+            alert("Incorrect Code! Access Denied.");
+            window.location.href = "home.html"; // Redirect if incorrect
+        }
+    };
+</script>
+<div class="circle-dash">
+    <div class="menu">
+        <a href="home.html">🏠 Home</a>
+        <a href="login.html">🔑 Login</a>
+        <a href="intershiplist.html">📝 internship</a>
+        <a href="course.html">courses</a>
+    </div>
+    <div class="menu-button"></div>
+</div>
+
+    
+</body>
+</html>
+
+

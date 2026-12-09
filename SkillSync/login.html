@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles1.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <h2>Login</h2>
+        <div class="input-box">
+            <input type="email" id="emailid" placeholder="Email" required>
+        </div>
+        <div class="input-box">
+            <input type="password" id="password"
+placeholder="Password" required>
+        </div>
+        <button class="login-btn" id="login-btn">Login</button>
+    </div>
+
+    <script type="module">
+        // ✅ Import Firebase modules
+        import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+        import { getAnalytics } from
+"https://www.gstatic.com/firebasejs/11.4.0/firebase-analytics.js";
+        import { getAuth, signInWithEmailAndPassword } from
+"https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+        import { getDatabase, ref, set } from
+"https://www.gstatic.com/firebasejs/11.4.0/firebase-database.js";
+
+        // ✅ Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAaT73i74BdlNS4lh74CNCB6voqN9-hVSo",
+            authDomain: "skillsync-31a86.firebaseapp.com",
+            databaseURL: "https://skillsync-31a86-default-rtdb.firebaseio.com",
+            projectId: "skillsync-31a86",
+            storageBucket: "skillsync-31a86.firebasestorage.app",
+            messagingSenderId: "301323120099",
+            appId: "1:301323120099:web:68a3b98e5ee811965a84d6",
+            measurementId: "G-MLCJNS98ZH",
+        };
+
+        // ✅ Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+
+        // ✅ Login Function
+        document.getElementById("login-btn").addEventListener("click", (e) => {
+            e.preventDefault();
+
+            // ✅ Get input values
+            const email = document.getElementById("emailid").value;
+            const password = document.getElementById("password").value;
+
+            console.log("Logging in with:", email, password);
+
+            // ✅ Authenticate user
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    const user = userCredential.user;
+                    console.log("User logged in:", user);
+                    alert("Login successful!");
+
+                    // ✅ Optionally store user data in the database
+                    set(ref(database, "users/" + user.uid), {
+                        email: email,
+                        lastLogin: new Date().toISOString(),
+                    });
+
+                    // ✅ Redirect to another page (optional)
+                    // window.location.href = "dashboard.html";
+                })
+                .catch((error) => {
+                    console.error("Login error:", error);
+                    alert(error.message);
+                });
+        });
+
+    </script>
+</body>
+</html>

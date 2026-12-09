@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Internship</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="apply-container">
+        <h2>Apply for Internship</h2>
+        <form id="internshipForm">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" required>
+
+            <label for="email">Email ID:</label>
+            <input type="email" id="email" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" required>
+
+            <label for="college">College/University Name:</label>
+            <input list="college-list" id="college" placeholder="Start typing..." required>
+            <datalist id="college-list">
+                <option value="Anna University">
+                <option value="IIT Madras">
+                <option value="VIT Vellore">
+                <option value="SRM University">
+                <option value="BITS Pilani">
+            </datalist>
+
+            <label for="year">Year of Study:</label>
+            <select id="year" required>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="Final Year">Final Year</option>
+                <option value="Graduate">Graduate</option>
+            </select>
+
+            <label for="skills">Technical Skills:</label>
+            <input type="text" id="skills" placeholder="E.g. HTML, CSS, JavaScript" required>
+
+            <label for="resume">Upload Resume (PDF):</label>
+            <input type="file" id="resume" accept=".pdf" required>
+
+            <button type="submit">Submit Application</button>
+        </form>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-storage.js";
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            databaseURL: "YOUR_DATABASE_URL",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID",
+            measurementId: "YOUR_MEASUREMENT_ID"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        document.getElementById("internshipForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const college = document.getElementById("college").value;
+            const year = document.getElementById("year").value;
+            const skills = document.getElementById("skills").value;
+            const resume = document.getElementById("resume").files[0];
+
+            if (!resume) {
+                alert("Please upload a resume!");
+                return;
+            }
+
+            // Upload Resume to Firebase Storage
+            const storageRef = ref(storage, `resumes/${resume.name}`);
+            const uploadTask = await uploadBytes(storageRef, resume);
+            const resumeURL = await getDownloadURL(uploadTask.ref);
+
+            // Save data to Firestore
+            try {
+                await addDoc(collection(db, "internshipApplications"), {
+                    name, email, phone, college, year, skills, resumeURL
+                });
+                alert("Application submitted successfully!");
+                document.getElementById("internshipForm").reset();
+            } catch (error) {
+                alert("Error submitting application: " + error.message);
+            }
+        });
+    </script>
+
+</body>
+</html>

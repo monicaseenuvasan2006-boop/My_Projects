@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Student Performance Dashboard</h1>
+        
+        <div class="performance-container">
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+
+            <div class="stats">
+                <h2>Performance Summary</h2>
+                <p><strong>Goal:</strong> 100%</p>
+                <p><strong>Achieved:</strong> <span id="achievedPercentage">0%</span></p>
+                <p><strong>Remaining:</strong> <span id="remainingPercentage">0%</span></p>
+                <p><strong>Interview Ready:</strong> <span id="interviewStatus">Checking...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
+
